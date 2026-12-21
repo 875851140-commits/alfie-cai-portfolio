@@ -32,7 +32,7 @@ dialog[open]{display:flex;flex-direction:column}
 <p class="instruction">Scroll to view each page. Select an image to view it larger.</p>
 <section id="pages" role="tabpanel" aria-labelledby="tab1"></section></main>
 <dialog><div class="bar"><button id="zoom">Actual size</button><button id="close">Close ×</button></div><div class="viewer"><img alt="" draggable="false"></div></dialog>
-<script>
+<script src="./portfolio-images.js"></script><script>
 const pages=document.querySelector('#pages'), nav=document.querySelector('.program-nav'), dialog=document.querySelector('dialog'), viewer=document.querySelector('.viewer'), full=viewer.querySelector('img');
 const counts=[15,17];let current=1;
 function selectProgram(n,scroll=false){
@@ -40,10 +40,10 @@ function selectProgram(n,scroll=false){
  pages.setAttribute('aria-labelledby','tab'+n);pages.replaceChildren();
  const fragment=document.createDocumentFragment();
  for(let i=1;i<=counts[n-1];i++){
-  const num=String(i).padStart(2,'0'), src='./fashion-programs/program-'+n+'/page-'+num+'.jpg';
+  const num=String(i).padStart(2,'0'), src='./fashion-programs/program-'+n+'/page-'+num+'.jpg.webp';
   const figure=document.createElement('figure'),button=document.createElement('button'),img=document.createElement('img'),caption=document.createElement('figcaption');
   button.className='open';button.setAttribute('aria-label','View Program '+n+' page '+i);
-  img.src=src;img.alt='Program '+n+' portfolio page '+i;img.loading=i===1?'eager':'lazy';button.append(img);
+  portfolioImage(img,src);img.alt='Program '+n+' portfolio page '+i;img.loading=i===1?'eager':'lazy';button.append(img);
   button.onclick=()=>{full.src=src;full.alt=img.alt;viewer.classList.remove('actual');document.querySelector('#zoom').textContent='Actual size';dialog.showModal()};
   caption.textContent='PROGRAM '+n+' · PAGE '+num+' / '+counts[n-1];figure.append(button,caption);fragment.append(figure);
  }
